@@ -13,8 +13,13 @@ import {
   SheetTitle,
   SheetDescription,
 } from "@/components/ui/sheet";
+// ⬇️ NEW IMPORTS
+import { signIn, signOut, useSession } from "next-auth/react";
 
 export default function Home() {
+  // ⬇️ NEW: get session
+  const { data: session } = useSession();
+
   return (
     <div className="min-h-screen bg-white">
       {/* Splash Screen */}
@@ -46,10 +51,44 @@ export default function Home() {
                   Quick access to help and profile.
                 </SheetDescription>
               </SheetHeader>
+              {/* ⬇️ UPDATED SECTION: Sign in / Sign out */}
               <div className="mt-6 space-y-4">
-                <Button variant="outline" className="w-full">
-                  Profile
-                </Button>
+                {!session ? (
+                  // If user is NOT signed in
+                  <Button
+                    onClick={() => signIn("github")}
+                    className="w-full bg-black text-white"
+                  >
+                    Sign in with GitHub
+                  </Button>
+                ) : (
+                  // If user IS signed in
+                  <>
+                    <p className="text-sm text-gray-600">
+                      Signed in as <br />
+                      <span className="font-semibold">
+                        {session.user?.name}
+                      </span>
+                    </p>
+                    {session.user?.image && (
+                      <Image
+                        src={session.user.image}
+                        alt="profile"
+                        width={48}
+                        height={48}
+                        className="rounded-full"
+                      />
+                    )}
+                     <Button
+                      onClick={() => signOut()}
+                      className="w-full bg-red-500 text-white"
+                    >
+                      Sign out
+                    </Button>
+                  </>
+                )}
+
+                {/* Keep Help button */}
                 <Button variant="outline" className="w-full">
                   Help?
                 </Button>
@@ -57,7 +96,8 @@ export default function Home() {
             </SheetContent>
           </Sheet>
         </div>
-      </header>
+        </header>
+
 
       {/* Main Content */}
       <main className="w-full flex flex-col items-center py-12 px-0">

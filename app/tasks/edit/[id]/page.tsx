@@ -1,38 +1,14 @@
 "use client";
 
-import { useParams, useRouter } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 
-// 🧪 Mock data reused locally
-const mockTasks = [
-  {
-    id: 1,
-    title: "Design Homepage",
-    description: "Create a responsive homepage",
-    assignee: "Alice",
-    status: "To Do",
-    createdAt: "2023-06-25",
-    updatedAt: "2023-06-25",
-    comments: ["Initial task created"],
-  },
-  {
-    id: 2,
-    title: "Setup Backend",
-    description: "Configure Spring Boot with PostgreSQL",
-    assignee: "Bob",
-    status: "In Progress",
-    createdAt: "2023-06-20",
-    updatedAt: "2023-06-22",
-    comments: ["Database schema ready"],
-  },
-];
-
 export default function EditTaskPage() {
-  const params = useParams(); // extract path param like /edit/[id]
-  const id = parseInt(params.id as string, 10);
+  const params = useSearchParams();
+  const id = params.get("id");
   const router = useRouter();
 
   const [task, setTask] = useState({
@@ -43,18 +19,13 @@ export default function EditTaskPage() {
   });
 
   useEffect(() => {
-    const foundTask = mockTasks.find((t) => t.id === id);
-    if (foundTask) {
-      setTask({
-        title: foundTask.title,
-        description: foundTask.description,
-        assignee: foundTask.assignee,
-        status: foundTask.status,
-      });
-    } else {
-      toast.error("Task not found!");
-      router.push("/tasks/list");
-    }
+    // Simulated fetch
+    setTask({
+      title: "Sample Task",
+      description: "A task for demo",
+      assignee: "Alice",
+      status: "In Progress",
+    });
   }, [id]);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -67,6 +38,8 @@ export default function EditTaskPage() {
   return (
     <main className="min-h-screen bg-gradient-to-br from-gray-100 to-blue-50 p-6 flex justify-center items-start">
       <div className="bg-white p-8 rounded-2xl shadow-lg w-full max-w-xl border border-blue-100">
+
+       
 
         <h2 className="text-3xl font-bold text-blue-900 mb-8 text-center">Edit Task</h2>
 
@@ -126,3 +99,5 @@ export default function EditTaskPage() {
     </main>
   );
 }
+
+
